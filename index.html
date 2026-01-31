@@ -63,7 +63,10 @@
     .price{font-size:28px;font-weight:800}
     .pkg{border:1px solid #e2e8f0;border-radius:var(--radius);padding:22px;position:relative}
     .pkg .tag{position:absolute;top:14px;right:14px;font-size:12px;padding:4px 10px;border-radius:999px;background:#f1f5f9}
-    .pkg.primary{border-color:#a7f3d0;box-shadow:0 18px 50px -18px var(--ring)}
+    .grid-3:hover.pkg{opacity:.65;transition:opacity 0.2s ease;}
+    .grid-3:hover.pkg.hover-border:hover{opacity: 1;}
+    .pkg.hover-border{border:none}
+    .pkg.hover-border:hover{border-color:#a7f3d0;box-shadow:0 18px 50px -18px var(--ring)}
     .faq details{border:1px solid #e2e8f0;border-radius:12px;padding:14px 16px}
     .faq details+details{margin-top:12px}
     footer{background:#0b1224;color:#cbd5e1}
@@ -79,8 +82,8 @@
 </head>
 <body>
   <header>
-    <nav class="container nav" aria-label="Principal">
-      <div class="brand" aria-label="RankeaFácil logo">
+    <nav class="container nav grid-2" aria-label="Principal">
+      <div class="container brand" aria-label="RankeaFácil logo">
         <!-- Inline logo (editable) -->
         <svg viewBox="0 0 420 64" role="img" aria-label="RankeaFácil">
           <defs>
@@ -105,9 +108,9 @@
         </svg>
         <strong>RankeaFácil</strong>
       </div>
-      <div class="cta">
+      <div class="container cta">
         <a class="btn" href="#paquetes">Ver paquetes</a>
-        <a class="btn" href="https://wa.me/525641063676?text=Hola%20RankeaF%C3%A1cil,%20quiero%20posicionar%20mi%20negocio%20en%20Google" target="_blank" rel="noopener" aria-label="WhatsApp">
+        <a class="btn" href="https://wa.me/525619959385?text=Hola%20RankeaF%C3%A1cil,%20quiero%20posicionar%20mi%20negocio%20en%20Google" target="_blank" rel="noopener" aria-label="WhatsApp">
           <!-- WhatsApp icon -->
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.52 3.48A11.77 11.77 0 0 0 12.01 0C5.39 0-.02 5.4 0 12.06c.01 2.13.57 4.2 1.62 6.02L0 24l6.1-1.6a12 12 0 0 0 5.9 1.56h.01c6.63 0 12.04-5.4 12.05-12.06a11.77 11.77 0 0 0-3.54-8.42ZM12 21.8h-.01c-1.93 0-3.83-.52-5.49-1.52l-.39-.23-3.62.95.97-3.53-.25-.4A9.78 9.78 0 0 1 2.2 12.06C2.19 6.6 6.55 2.2 12 2.2a9.79 9.79 0 0 1 6.96 2.9 9.78 9.78 0 0 1 2.86 6.96c-.01 5.46-4.37 9.74-9.82 9.74Zm5.41-7.26c-.3-.15-1.76-.87-2.03-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.95 1.16-.18.2-.35.22-.65.07-.3-.15-1.25-.46-2.38-1.48-.88-.79-1.47-1.77-1.64-2.07-.18-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.03-1.05 2.5 0 1.46 1.08 2.88 1.24 3.08.15.2 2.12 3.23 5.14 4.53.72.31 1.28.49 1.72.62.72.23 1.38.2 1.9.12.58-.09 1.76-.72 2-1.42.25-.7.25-1.29.18-1.42-.07-.13-.27-.2-.57-.35Z" fill="#25D366"/></svg>
           WhatsApp
@@ -118,12 +121,12 @@
 
   <section class="hero">
     <div class="container hero-wrap">
-      <div>
+      <div class="container">
         <span class="kicker">Consultoría SEO + Desarrollo Web</span>
         <h1>Presencia real en Google. <br/>Leads reales a WhatsApp.</h1>
         <p>Diseñamos y construimos sitios ultra-rápidos y 100% optimizados para SEO. Integramos <strong>WhatsApp y correo</strong> para que las visitas se conviertan en clientes.</p>
         <div class="cta">
-          <a class="btn wapp" href="https://wa.me/525641063676?text=Hola%20RankeaF%C3%A1cil,%20quiero%20posicionar%20mi%20negocio%20en%20Google" target="_blank" rel="noopener">Hablar por WhatsApp</a>
+          <a class="btn wapp" href="https://wa.me/525619959385?text=Hola%20RankeaF%C3%A1cil,%20quiero%20posicionar%20mi%20negocio%20en%20Google" target="_blank" rel="noopener">Hablar por WhatsApp</a>
           <a class="btn ghost" href="#servicios">Ver cómo lo logramos</a>
         </div>
         <div class="trust mini">
@@ -186,7 +189,7 @@
       <h2>Paquetes</h2>
       <p class="muted">Precios de referencia (MXN). Se personalizan según objetivos y sector.</p>
       <div class="grid-3">
-        <div class="pkg">
+        <div class="pkg hover-border">
           <div class="tag">Lanzamiento</div>
           <h3>Landing SEO‑Ready</h3>
           <p class="price">$12,900</p>
@@ -195,9 +198,9 @@
             <li>Copy + SEO técnico + Schema básico</li>
             <li>Integración a WhatsApp y correo</li>
           </ul>
-          <a class="btn" href="https://wa.me/525641063676?text=Quiero%20la%20Landing%20SEO‑Ready" target="_blank" rel="noopener">Cotizar por WhatsApp</a>
+          <a class="btn" href="https://wa.me/525619959385?text=Quiero%20la%20Landing%20SEO‑Ready" target="_blank" rel="noopener">Cotizar por WhatsApp</a>
         </div>
-        <div class="pkg primary">
+        <div class="pkg hover-border">
           <div class="tag">Más vendido</div>
           <h3>Sitio 5 secciones</h3>
           <p class="price">$15,000</p>
@@ -206,9 +209,9 @@
             <li>Optimizado para Core Web Vitals</li>
             <li><strong>+ 3 meses de ajustes</strong> incluidos</li>
           </ul>
-          <a class="btn" href="https://wa.me/525641063676?text=Quiero%20el%20Sitio%205%20secciones%20SEO" target="_blank" rel="noopener">Hablar ahora</a>
+          <a class="btn" href="https://wa.me/525619959385?text=Quiero%20el%20Sitio%205%20secciones%20SEO" target="_blank" rel="noopener">Cotizar por WhatsApp</a>
         </div>
-        <div class="pkg">
+        <div class="pkg hover-border">
           <div class="tag">Escala</div>
           <h3>SEO Local u Orgánico</h3>
           <p class="price">desde $6,900/mes</p>
@@ -217,7 +220,7 @@
             <li>Optimización mensual y reportes</li>
             <li>Soporte y mejora continua</li>
           </ul>
-          <a class="btn" href="https://wa.me/525641063676?text=Hola,%20quiero%20plan%20SEO%20mensual" target="_blank" rel="noopener">Agendar asesoría</a>
+          <a class="btn" href="https://wa.me/525619959385?text=Hola,%20quiero%20plan%20SEO%20mensual" target="_blank" rel="noopener">Cotizar por WhatsApp</a>
         </div>
       </div>
       <p class="mini">* Precios sin IVA, de referencia. Incluyen setup de Google Analytics 4 y Search Console.</p>
@@ -270,7 +273,7 @@
         <h2>¿Listo para posicionar?</h2>
         <p>Cuéntanos de tu negocio y preparamos un plan de acción en menos de 24 horas hábiles.</p>
         <div class="cta">
-          <a class="btn wapp" href="https://wa.me/525641063676?text=Hola%20RankeaF%C3%A1cil,%20quiero%20una%20asesor%C3%ADa%20SEO" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
+          <a class="btn wapp" href="https://wa.me/525619959385?text=Hola%20RankeaF%C3%A1cil,%20quiero%20una%20asesor%C3%ADa%20SEO" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
           <a class="btn" href="mailto:hola@rankeafacil.com?subject=Quiero%20posicionar%20mi%20negocio">Enviar correo</a>
         </div>
       </div>
@@ -292,7 +295,7 @@
           <span class="caps">RankeaFácil</span>
           <span>© <span id="y"></span></span>
         </div>
-        <div class="mini">CDMX · Atención L–V 9:00–18:00</div>
+        <div class="mini">CDMX · Atención L–V 9:00–20:00</div>
       </div>
     </div>
   </footer>
