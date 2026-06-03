@@ -127,7 +127,7 @@ p { font-size: var(--text-fluid-p); color: var(--color-text-muted); font-weight:
   height: 100vh;
   z-index: -3; /* Detrás de todo */
   overflow: hidden;
-  background-color: var(--color-bg-base);
+  background-color: transparent; /* Dejar ver la imagen del body */
 }
 
 .orb {
