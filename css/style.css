@@ -1,0 +1,534 @@
+/* css/style.css */
+
+/* ==========================================================================
+   1. TOKENS (Variables)
+   ========================================================================== */
+:root {
+  /* Colors - Light Mode Apple Style with Green Subtones */
+  --color-bg-base: #F5F5F7;
+  --color-bg-elevated: #FFFFFF;
+  --color-surface-glass: rgba(255, 255, 255, 0.65);
+  --color-border-glass: rgba(255, 255, 255, 0.8);
+  --color-accent: #235347; /* Botones principales (Verde oscuro original) */
+  --color-accent-hover: #163832;
+  --color-text-main: #051F20; /* Texto oscuro pero con subtono verde (Charcoal Green original) */
+  --color-text-muted: rgba(5, 31, 32, 0.6); /* Charcoal green translucido */
+  --color-highlight: #8EB69B; /* Acento verde luminoso para gradients */
+  --color-glow: #DAF1DE; /* Verde menta original para resplandores sutiles */
+
+  /* Geometry & Glassmorphism */
+  --radius-pill: 9999px;
+  --radius-card: 24px;
+  --radius-input: 12px;
+  --glass-blur: blur(24px);
+  --shadow-glass: 0 8px 32px 0 rgba(0, 0, 0, 0.04);
+  
+  /* Typography */
+  --font-sans: 'Plus Jakarta Sans', 'Outfit', sans-serif;
+  --text-fluid-h1: clamp(2.5rem, 5vw + 1rem, 4.5rem);
+  --text-fluid-h2: clamp(2rem, 4vw + 1rem, 3.5rem);
+  --text-fluid-h3: clamp(1.25rem, 2vw + 1rem, 1.75rem);
+  --text-fluid-p: clamp(1rem, 1vw + 0.5rem, 1.125rem);
+
+  /* Layout */
+  --container-width: 1200px;
+  --spacing-section: clamp(4rem, 10vw, 8rem);
+}
+
+/* ==========================================================================
+   2. ATOMS (Base Elements)
+   ========================================================================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-bg-base);
+  background-image: url('../images/bg-3d.png');
+  background-size: cover;
+  background-attachment: fixed;
+  background-position: center;
+  color: var(--color-text-main);
+  line-height: 1.6;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* Typography Base - Bento Box Strong Headers */
+h1 { font-size: var(--text-fluid-h1); line-height: 1.05; font-weight: 800; letter-spacing: -0.03em; }
+h2 { font-size: var(--text-fluid-h2); line-height: 1.1; font-weight: 700; letter-spacing: -0.02em; }
+h3 { font-size: var(--text-fluid-h3); line-height: 1.2; font-weight: 600; letter-spacing: -0.01em; }
+p { font-size: var(--text-fluid-p); color: var(--color-text-muted); font-weight: 400; }
+
+.text-gradient {
+  background: linear-gradient(135deg, var(--color-text-main), var(--color-highlight));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Layout Utilities */
+.container {
+  width: 100%;
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* Buttons */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: var(--color-accent);
+  color: #FFFFFF;
+  padding: 1rem 2rem;
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: inherit;
+  font-size: 1rem;
+  will-change: transform;
+}
+
+.btn-primary.magnetic {
+  /* Transición más rápida para el transform cuando soltamos el botón */
+  transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.3s, box-shadow 0.3s;
+}
+
+.btn-primary:hover {
+  background-color: var(--color-accent-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 16px rgba(5, 31, 32, 0.15); /* Sombra con subtono verde */
+}
+
+.btn-small {
+  padding: 0.6rem 1.5rem;
+  font-size: 0.9rem;
+}
+
+/* Animated Background Orbs */
+.bg-orbs {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -3; /* Detrás de todo */
+  overflow: hidden;
+  background-color: var(--color-bg-base);
+}
+
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.6;
+  animation: float-orb 20s infinite alternate ease-in-out;
+}
+
+.orb-1 {
+  width: 50vw;
+  height: 50vw;
+  background: var(--color-highlight); /* Soft green */
+  top: -10%;
+  left: -10%;
+  animation-delay: 0s;
+}
+
+.orb-2 {
+  width: 40vw;
+  height: 40vw;
+  background: var(--color-glow); /* Mint */
+  bottom: -10%;
+  right: -10%;
+  animation-delay: -5s;
+  animation-duration: 25s;
+}
+
+.orb-3 {
+  width: 30vw;
+  height: 30vw;
+  background: rgba(35, 83, 71, 0.4); /* Dark Green Accent */
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  animation-delay: -10s;
+  animation-duration: 30s;
+}
+
+@keyframes float-orb {
+  0% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(5vw, -5vh) scale(1.1); }
+  66% { transform: translate(-3vw, 3vh) scale(0.9); }
+  100% { transform: translate(0, 0) scale(1); }
+}
+
+/* blob-tracker removed */
+
+/* Resplandor Menta (Glow) */
+.mint-glow {
+  position: absolute;
+  width: 150%;
+  height: 150%;
+  background: radial-gradient(circle, var(--color-glow) 0%, transparent 60%);
+  opacity: 0.4; /* Muy sutil */
+  z-index: -1;
+  pointer-events: none;
+  filter: blur(40px);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* ==========================================================================
+   3. MOLECULES (Components)
+   ========================================================================== */
+
+/* Glass Card Component */
+.glass-card {
+  background: var(--color-surface-glass);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--color-border-glass);
+  box-shadow: var(--shadow-glass);
+  border-radius: var(--radius-card);
+  padding: 2.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Nav Links */
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 2rem;
+  align-items: center;
+}
+
+.nav-links a:not(.btn-primary) {
+  color: var(--color-text-muted);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.nav-links a:not(.btn-primary):hover {
+  color: var(--color-text-main);
+}
+
+/* Feature Card */
+.feature-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  transition: transform 0.3s, border-color 0.3s;
+}
+
+.feature-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(218, 241, 222, 0.3);
+}
+
+.feature-card .icon-wrapper {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: rgba(35, 83, 71, 0.08); /* Highlight green con baja opacidad */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-highlight); /* Usa el acento verde original para los iconos */
+  margin-bottom: 0.5rem;
+}
+
+/* Form Groups */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.form-group label {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--color-text-main);
+}
+
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-wrapper i {
+  position: absolute;
+  left: 1rem;
+  color: var(--color-text-muted);
+  width: 20px;
+  height: 20px;
+}
+
+.input-wrapper input {
+  width: 100%;
+  padding: 1rem 1rem 1rem 3rem;
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid var(--color-border-glass);
+  border-radius: var(--radius-input);
+  color: var(--color-text-main);
+  font-family: inherit;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.3s, background 0.3s;
+}
+
+.input-wrapper input:focus {
+  border-color: var(--color-highlight);
+  background: #FFFFFF;
+}
+
+.input-wrapper input::placeholder {
+  color: rgba(218, 241, 222, 0.3);
+}
+
+/* ==========================================================================
+   4. ORGANISMS & LAYOUTS
+   ========================================================================== */
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 1.5rem 0;
+  z-index: 100;
+  background: linear-gradient(to bottom, rgba(245, 245, 247, 0.9), rgba(245, 245, 247, 0));
+}
+
+.nav-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--color-text-main);
+}
+
+/* Sections Base */
+.scrollytelling-section {
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  padding: var(--spacing-section) 0;
+  position: relative;
+}
+
+/* Hero Section */
+.hero-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.5rem;
+}
+
+.floating-glass-sphere {
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.1));
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05), inset 0 0 40px rgba(255, 255, 255, 0.5);
+  animation: float 6s ease-in-out infinite;
+  justify-self: center;
+}
+
+@keyframes float {
+  0% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-20px) rotate(5deg); }
+  100% { transform: translateY(0) rotate(0deg); }
+}
+
+/* Services Grid (Zig Zag) */
+#servicios .section-header {
+  margin-bottom: 4rem;
+  text-align: center;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.services-wrapper {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 2rem;
+}
+
+.services-wrapper .feature-card:nth-child(1) { grid-column: 1 / 7; }
+.services-wrapper .feature-card:nth-child(2) { grid-column: 6 / 12; margin-top: 4rem; }
+.services-wrapper .feature-card:nth-child(3) { grid-column: 3 / 9; margin-top: 4rem; }
+
+/* Contact Form Section */
+.form-container {
+  display: flex;
+  justify-content: center;
+}
+
+.lead-capture-card {
+  max-width: 600px;
+  width: 100%;
+}
+
+.contact-header {
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.submit-btn {
+  width: 100%;
+  margin-top: 1rem;
+}
+
+.form-success {
+  background: rgba(35, 83, 71, 0.05);
+  border: 1px solid var(--color-highlight);
+  padding: 1rem;
+  border-radius: var(--radius-input);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: var(--color-highlight);
+  margin-top: 1.5rem;
+}
+
+
+/* ==========================================================================
+   5. SCROLL-DRIVEN & JS ANIMATIONS
+   ========================================================================== */
+
+/* Word by word animation */
+.word-anim {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: slide-up-word 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  /* El delay se inyectará dinámicamente vía JS */
+}
+
+@keyframes slide-up-word {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Define Timelines for native support */
+@keyframes slide-fade-up {
+  from { opacity: 0; transform: translateY(50px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Apply native animations if supported */
+@supports (animation-timeline: scroll()) and (animation-range: 0% 100%) {
+  .scroll-reveal {
+    animation: slide-fade-up linear both;
+    animation-timeline: view();
+    animation-range: entry 10% cover 30%;
+  }
+
+  .hero-anim {
+    animation: slide-fade-up 1s ease-out forwards;
+  }
+}
+
+/* Default state for fallback script (if no support) */
+@supports not (animation-timeline: scroll()) {
+  .scroll-reveal {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+  }
+  
+  .scroll-reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .hero-anim {
+    animation: slide-fade-up 1s ease-out forwards;
+  }
+}
+
+/* Reduced Motion Safety */
+@media (prefers-reduced-motion: reduce) {
+  .scroll-reveal, .hero-anim {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .floating-glass-sphere {
+    animation: none;
+  }
+  #blob-tracker {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   6. RESPONSIVE (Media Queries)
+   ========================================================================== */
+@media (max-width: 992px) {
+  .hero-container {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .hero-content {
+    align-items: center;
+  }
+  .floating-glass-sphere {
+    width: 250px;
+    height: 250px;
+    grid-row: 1; 
+  }
+  
+  .services-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  .services-wrapper .feature-card:nth-child(1),
+  .services-wrapper .feature-card:nth-child(2),
+  .services-wrapper .feature-card:nth-child(3) {
+    grid-column: 1 / -1;
+    margin-top: 0;
+  }
+  
+  .nav-links {
+    display: none; 
+  }
+}

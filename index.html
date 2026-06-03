@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RankeaFacil - Dominamos la red por ti</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Animated Background Orbs for Personality -->
+    <div class="bg-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <!-- Main Content -->
+    <main id="app">
+        <!-- ========================================== -->
+        <!-- ORGANISM: Navbar -->
+        <!-- ========================================== -->
+        <nav class="navbar">
+            <div class="container nav-container">
+                <!-- ATOM: Logo -->
+                <div class="logo">RankeaFacil</div>
+                <!-- MOLECULE: Nav Links -->
+                <ul class="nav-links">
+                    <li><a href="#servicios">Servicios</a></li>
+                    <li><a href="#tecnologia">Tecnología</a></li>
+                    <!-- ATOM: Primary Button -->
+                    <li><a href="#contacto" class="btn-primary btn-small">Cotizar</a></li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- ========================================== -->
+        <!-- ORGANISM: Hero Section -->
+        <!-- ========================================== -->
+        <section id="hero" class="scrollytelling-section">
+            <div class="container hero-container">
+                <div class="mint-glow"></div>
+                <div class="hero-content glass-card hero-anim" data-tilt data-tilt-max="3" data-tilt-glare data-tilt-max-glare="0.2">
+                    <h1 id="hero-title">Tu negocio, omnipresente con <span class="text-gradient">Inteligencia Artificial</span></h1>
+                    <p>Posicionamos tu empresa en la cima de los motores de búsqueda tradicionales y LLMs (Answer Engines). Destaca donde tus clientes realmente buscan.</p>
+                    <a href="#contacto" class="btn-primary with-icon">
+                        Comenzar ahora
+                        <i data-lucide="arrow-right"></i>
+                    </a>
+                </div>
+                
+                <!-- Floating 3D/Glass element -->
+                <div class="floating-glass-sphere hero-anim"></div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- ORGANISM: Services Grid -->
+        <!-- ========================================== -->
+        <section id="servicios" class="scrollytelling-section zig-zag">
+            <div class="container">
+                <div class="section-header scroll-reveal">
+                    <h2 class="section-title">Maestría Técnica al Servicio de tus Ventas</h2>
+                    <p class="section-subtitle">No somos una agencia más, somos tu departamento de I+D.</p>
+                </div>
+                
+                <div class="services-wrapper">
+                    <!-- MOLECULE: Feature Card 1 -->
+                    <div style="position:relative;">
+                        <div class="mint-glow" style="width:100%; height:100%;"></div>
+                        <article class="feature-card glass-card scroll-reveal" data-tilt data-tilt-max="5" data-tilt-glare data-tilt-max-glare="0.2">
+                        <div class="icon-wrapper"><i data-lucide="bot"></i></div>
+                        <h3>AEO: Answer Engine Optimization</h3>
+                        <p>Aseguramos que ChatGPT, Claude y otros modelos recomienden tu negocio cuando los usuarios pregunten sobre tus servicios.</p>
+                    </article>
+                    
+                    </div>
+                    
+                    <!-- MOLECULE: Feature Card 2 -->
+                    <div style="position:relative;">
+                        <div class="mint-glow" style="width:100%; height:100%;"></div>
+                        <article class="feature-card glass-card scroll-reveal" data-tilt data-tilt-max="5" data-tilt-glare data-tilt-max-glare="0.2">
+                        <div class="icon-wrapper"><i data-lucide="search"></i></div>
+                        <h3>SEO Vanguardista</h3>
+                        <p>Domina Google. Utilizamos estrategias técnicas avanzadas y semántica web para que tu sitio rankee en los primeros lugares.</p>
+                    </article>
+
+                    </div>
+
+                    <!-- MOLECULE: Feature Card 3 -->
+                    <div style="position:relative;">
+                        <div class="mint-glow" style="width:100%; height:100%;"></div>
+                        <article class="feature-card glass-card scroll-reveal" data-tilt data-tilt-max="5" data-tilt-glare data-tilt-max-glare="0.2">
+                        <div class="icon-wrapper"><i data-lucide="code-2"></i></div>
+                        <h3>Desarrollo Web Premium</h3>
+                        <p>Interfaces inmersivas que enamoran y convierten, desarrolladas en tiempos récord gracias a nuestra tecnología propia.</p>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- ORGANISM: Lead Capture Form -->
+        <!-- ========================================== -->
+        <section id="contacto" class="scrollytelling-section last-section">
+            <div class="container form-container" style="position:relative;">
+                <div class="mint-glow" style="width:100%; max-width:600px;"></div>
+                <div class="lead-capture-card glass-card scroll-reveal" data-tilt data-tilt-max="2" data-tilt-glare data-tilt-max-glare="0.1">
+                    <div class="contact-header">
+                        <h2>¿Listo para liderar tu industria?</h2>
+                        <p>Déjanos tus datos y diseñemos tu estrategia de dominancia digital hoy.</p>
+                    </div>
+                    
+                    <form id="lead-form" class="interactive-form">
+                        <!-- MOLECULE: Form Group -->
+                        <div class="form-group">
+                            <label for="name">Nombre de la Empresa</label>
+                            <div class="input-wrapper">
+                                <i data-lucide="building"></i>
+                                <input type="text" id="name" placeholder="Ej. Acme Corp" required>
+                            </div>
+                        </div>
+                        
+                        <!-- MOLECULE: Form Group -->
+                        <div class="form-group">
+                            <label for="email">Correo Electrónico</label>
+                            <div class="input-wrapper">
+                                <i data-lucide="mail"></i>
+                                <input type="email" id="email" placeholder="contacto@acme.com" required>
+                            </div>
+                        </div>
+
+                        <!-- ATOM: Submit Button -->
+                        <button type="submit" class="btn-primary submit-btn">
+                            <span>Quiero dominar la red</span>
+                            <i data-lucide="send"></i>
+                        </button>
+                        
+                        <div class="form-success" style="display: none;">
+                            <i data-lucide="check-circle-2"></i>
+                            <p>¡Datos recibidos! Pronto estaremos en contacto para iniciar tu dominancia digital.</p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Scripts -->
+    <!-- Vanilla Tilt for 3D Cards -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+      lucide.createIcons();
+    </script>
+    
+    <!-- Fallback & Interaction -->
+    <script src="js/scroll-fallback.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
