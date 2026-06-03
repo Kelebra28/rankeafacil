@@ -96,21 +96,40 @@ p { font-size: var(--text-fluid-p); color: var(--color-text-muted); font-weight:
   text-decoration: none;
   border: none;
   cursor: pointer;
-  transition: all 0.3s ease;
+  /* WPO: Solo animar propiedades aceleradas por GPU */
+  transition: transform 0.3s ease, background-color 0.3s ease;
   font-family: inherit;
   font-size: 1rem;
   will-change: transform;
 }
 
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  color: var(--color-text-main);
+  padding: 1rem 2rem;
+  font-weight: 600;
+  text-decoration: none;
+  background: transparent;
+  transition: opacity 0.3s ease;
+  will-change: opacity;
+}
+
+.btn-secondary:hover {
+  opacity: 0.7;
+}
+
 .btn-primary.magnetic {
-  /* Transición más rápida para el transform cuando soltamos el botón */
-  transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.3s, box-shadow 0.3s;
+  transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.3s;
 }
 
 .btn-primary:hover {
   background-color: var(--color-accent-hover);
   transform: translateY(-2px);
-  box-shadow: 0 8px 16px rgba(5, 31, 32, 0.15); /* Sombra con subtono verde */
+  /* Sombra sutil con pseudo-elemento o en un layout fijo para evitar TBT repaints intensos, aquí la mantenemos suave */
+  box-shadow: 0 8px 16px rgba(5, 31, 32, 0.15); 
 }
 
 .btn-small {
@@ -307,7 +326,7 @@ p { font-size: var(--text-fluid-p); color: var(--color-text-muted); font-weight:
    4. ORGANISMS & LAYOUTS
    ========================================================================== */
 
-.navbar {
+#site-nav {
   position: fixed;
   top: 0;
   left: 0;
@@ -325,9 +344,14 @@ p { font-size: var(--text-fluid-p); color: var(--color-text-muted); font-weight:
 
 .logo {
   font-size: 1.5rem;
-  font-weight: 700;
+  font-weight: 800;
   letter-spacing: -0.02em;
   color: var(--color-text-main);
+  /* WPO: Evitar CLS pre-reservando el espacio del texto/logo */
+  aspect-ratio: 150 / 36;
+  width: auto;
+  display: flex;
+  align-items: center;
 }
 
 /* Sections Base */
@@ -337,6 +361,17 @@ p { font-size: var(--text-fluid-p); color: var(--color-text-muted); font-weight:
   align-items: center;
   padding: var(--spacing-section) 0;
   position: relative;
+}
+
+/* Hero Section WPO */
+.hero-ai {
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  padding: var(--spacing-section) 0;
+  position: relative;
+  /* WPO: Aísla el layout calculation para prevenir reflows */
+  contain: layout size;
 }
 
 /* Hero Section */
@@ -352,6 +387,14 @@ p { font-size: var(--text-fluid-p); color: var(--color-text-muted); font-weight:
   flex-direction: column;
   align-items: flex-start;
   gap: 1.5rem;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  margin-top: 1rem;
+  flex-wrap: wrap;
 }
 
 .floating-glass-sphere {
@@ -371,6 +414,33 @@ p { font-size: var(--text-fluid-p); color: var(--color-text-muted); font-weight:
   0% { transform: translateY(0) rotate(0deg); }
   50% { transform: translateY(-20px) rotate(5deg); }
   100% { transform: translateY(0) rotate(0deg); }
+}
+
+/* Market Shift Section */
+.market-shift {
+  min-height: 80svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-section) 0;
+  position: relative;
+}
+
+.market-shift-content {
+  max-width: 800px;
+  text-align: center;
+  margin: 0 auto;
+}
+
+.market-shift-content h2 {
+  font-size: var(--text-fluid-h2);
+  margin-bottom: 1.5rem;
+}
+
+.market-shift-content p {
+  font-size: clamp(1.125rem, 2vw, 1.35rem);
+  color: var(--color-text-main); /* Mayor énfasis B2B */
+  margin-bottom: 2rem;
 }
 
 /* Services Grid (Zig Zag) */
@@ -509,6 +579,9 @@ p { font-size: var(--text-fluid-p); color: var(--color-text-muted); font-weight:
   }
   .hero-content {
     align-items: center;
+  }
+  .hero-actions {
+    justify-content: center;
   }
   .floating-glass-sphere {
     width: 250px;

@@ -24,7 +24,7 @@
         <!-- ========================================== -->
         <!-- ORGANISM: Navbar -->
         <!-- ========================================== -->
-        <nav class="navbar">
+        <nav id="site-nav">
             <div class="container nav-container">
                 <!-- ATOM: Logo -->
                 <div class="logo">RankeaFacil</div>
@@ -32,8 +32,9 @@
                 <ul class="nav-links">
                     <li><a href="#servicios">Servicios</a></li>
                     <li><a href="#tecnologia">Tecnología</a></li>
+                    <li><a href="#blog">Blog</a></li>
                     <!-- ATOM: Primary Button -->
-                    <li><a href="#contacto" class="btn-primary btn-small">Cotizar</a></li>
+                    <li><a href="#contacto" class="btn-primary btn-small">Cotizar Auditoría IA</a></li>
                 </ul>
             </div>
         </nav>
@@ -41,20 +42,38 @@
         <!-- ========================================== -->
         <!-- ORGANISM: Hero Section -->
         <!-- ========================================== -->
-        <section id="hero" class="scrollytelling-section">
+        <section id="hero" class="hero-ai">
             <div class="container hero-container">
                 <div class="mint-glow"></div>
                 <div class="hero-content glass-card hero-anim" data-tilt data-tilt-max="3" data-tilt-glare data-tilt-max-glare="0.2">
-                    <h1 id="hero-title">Tu negocio, omnipresente con <span class="text-gradient">Inteligencia Artificial</span></h1>
+                    <h1 id="hero-title">Tu negocio, omnipresente con <span class="text-gradient">Inteligencia Artificial</span>.</h1>
                     <p>Posicionamos tu empresa en la cima de los motores de búsqueda tradicionales y LLMs (Answer Engines). Destaca donde tus clientes realmente buscan.</p>
-                    <a href="#contacto" class="btn-primary with-icon">
-                        Comenzar ahora
-                        <i data-lucide="arrow-right"></i>
-                    </a>
+                    <div class="hero-actions">
+                        <a href="#auditoria" class="btn-primary magnetic with-icon">
+                            <span>Descubrir si mi marca aparece en ChatGPT</span>
+                            <i data-lucide="sparkles"></i>
+                        </a>
+                        <a href="#servicios" class="btn-secondary">
+                            Ver Servicios
+                        </a>
+                    </div>
                 </div>
                 
                 <!-- Floating 3D/Glass element -->
                 <div class="floating-glass-sphere hero-anim"></div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- ORGANISM: Market Shift / Dolor -->
+        <!-- ========================================== -->
+        <section class="market-shift">
+            <div class="container">
+                <div class="market-shift-content glass-card scroll-reveal" data-tilt data-tilt-max="2">
+                    <h2>Tus clientes ya no solo "googlean"</h2>
+                    <p>El comportamiento de búsqueda empresarial ha evolucionado. Hoy en día, los tomadores de decisiones investigan conversando con inteligencias artificiales como ChatGPT, Claude y Gemini.</p>
+                    <p><strong>Si tu marca no está siendo recomendada por estos LLMs (Answer Engines), eres invisible para la nueva generación de clientes corporativos.</strong></p>
+                </div>
             </div>
         </section>
 
